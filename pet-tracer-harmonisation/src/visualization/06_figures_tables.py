@@ -104,7 +104,7 @@ tr_amy = D[D.amy_qc_ok == 1].merge(pd.read_csv(P / "dataset" / "metadata" / "met
     "\\begin{tabular}{lcccc}\n\\toprule\n & Normal & MCI & Dementia & $p$ \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n", encoding="utf-8")
 # tracers
 tt = pd.crosstab(D.merge(pd.read_csv(P / "dataset" / "metadata" / "meta_v2.csv", usecols=["NACCID", "amy_tracer", "amy_window", "tau_tracer", "tau_window"]), on="NACCID")
-                 .pipe(lambda x: x[x.amy_qc_ok == 1]).pipe(lambda x: x.amy_tracer + " (" + x.amy_window.str.extract(r"(d+-d+)")[0] + " min)"), D[D.amy_qc_ok == 1].label)
+                 .pipe(lambda x: x[x.amy_qc_ok == 1]).pipe(lambda x: x.amy_tracer + " (" + x.amy_window.str.extract(r"(\d+-\d+)")[0] + " min)"), D[D.amy_qc_ok == 1].label)
 tt2 = pd.crosstab(D[D.tau_qc_ok == 1].merge(pd.read_csv(P / "dataset" / "metadata" / "meta_v2.csv", usecols=["NACCID", "tau_tracer"]), on="NACCID").set_index(D[D.tau_qc_ok == 1].index).tau_tracer, D[D.tau_qc_ok == 1].label)
 lines = ["\\multicolumn{4}{l}{\\textit{Amyloid PET}} \\\\"] + [f"{i} & {' & '.join(str(v) for v in r)} \\\\" for i, r in tt.iterrows()] + \
         ["\\midrule", "\\multicolumn{4}{l}{\\textit{Tau PET}} \\\\"] + [f"{i} & {' & '.join(str(v) for v in r)} \\\\" for i, r in tt2.iterrows()]

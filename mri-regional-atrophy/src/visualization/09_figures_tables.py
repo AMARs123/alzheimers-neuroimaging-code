@@ -23,7 +23,22 @@ eff = pd.read_csv(X / "EXP302" / "regional_effects.csv"); rep = pd.read_csv(X / 
 grp_rep = pd.read_csv(X / "EXP303" / "metrics_by_repeat.csv"); gst = pd.read_csv(X / "EXP306" / "group_auc_stats.csv")
 ext = pd.read_csv(X / "EXP307" / "external_groups.csv"); asy = pd.read_csv(X / "EXP304" / "asymmetry.csv")
 avc = pd.read_csv(X / "EXP305" / "asymmetry_volume_check.csv")
-nice = lambda s: s.replace("Inf-Lat-Vent", "Inferior lateral ventricle").replace("Hippocampus/ILV ratio", "Hippocampus/ILV ratio")
+# Readable region names: Desikan-Killiany labels and aseg labels
+# are printed as words; the data and the order are unchanged.
+DK = {"bankssts": "Banks of superior temporal sulcus", "caudalanteriorcingulate": "Caudal anterior cingulate",
+      "caudalmiddlefrontal": "Caudal middle frontal", "cuneus": "Cuneus", "entorhinal": "Entorhinal", "fusiform": "Fusiform",
+      "inferiorparietal": "Inferior parietal", "inferiortemporal": "Inferior temporal", "isthmuscingulate": "Isthmus cingulate",
+      "lateraloccipital": "Lateral occipital", "lateralorbitofrontal": "Lateral orbitofrontal", "lingual": "Lingual",
+      "medialorbitofrontal": "Medial orbitofrontal", "middletemporal": "Middle temporal", "parahippocampal": "Parahippocampal",
+      "paracentral": "Paracentral", "parsopercularis": "Pars opercularis", "parsorbitalis": "Pars orbitalis",
+      "parstriangularis": "Pars triangularis", "pericalcarine": "Pericalcarine", "postcentral": "Postcentral",
+      "posteriorcingulate": "Posterior cingulate", "precentral": "Precentral", "precuneus": "Precuneus",
+      "rostralanteriorcingulate": "Rostral anterior cingulate", "rostralmiddlefrontal": "Rostral middle frontal",
+      "superiorfrontal": "Superior frontal", "superiorparietal": "Superior parietal", "superiortemporal": "Superior temporal",
+      "supramarginal": "Supramarginal", "transversetemporal": "Transverse temporal", "insula": "Insula",
+      "Inf-Lat-Vent": "Inferior lateral ventricle", "Hippocampus/ILV ratio": "Hippocampus/ILV ratio", "CSF": "CSF",
+      "3rd-Ventricle": "Third ventricle", "4th-Ventricle": "Fourth ventricle"}
+nice = lambda s: DK.get(s, (s.replace("-", " ")[:1].upper() + s.replace("-", " ")[1:].lower()) if "-" in s else s)
 
 
 def tex_table(name, caption, label, header, rows, align):

@@ -46,7 +46,7 @@ for task in ["cn_ad", "3class", "cn_mci", "mci_ad"]:
     for r in p6[p6.task == task].itertuples():
         rows.append([TN[task], nice(r.set_b), f"{r.value_a:.3f}", f"{r.value_b:.3f}", f"{r.diff_b_minus_a:+.3f} [{r.ci_low:+.3f}, {r.ci_high:+.3f}]", f"{r.p_boot:.3f}", str(r.n)])
 write("paired_pet_vs_mri", ["Task", "Compared with MRI", "MRI", "With PET", "Difference [95\\% CI]", "$p$", "$n$"], rows,
-      "Paired bootstrap comparison of accuracy between MRI alone and MRI with PET (logistic regression, same participants; EXP006). $p$-values are not corrected for multiple comparisons.", "tab:paired", "llccccc")
+      "Paired bootstrap comparison of accuracy between MRI alone and MRI with PET (logistic regression, same participants; EXP006). Values are recomputed from the stored out-of-fold predictions (probabilities saved to five decimals). $p$-values are not corrected for multiple comparisons; Holm-corrected values are given in the text.", "tab:paired", "llccccc")
 
 rows = []
 for exp, tracer, sets in [("EXP005", "Flortaucipir", ["mri", "tau", "mri+tau"]), ("EXP007", "PiB", ["mri", "amy", "mri+amy"]), ("EXP008", "Florbetaben", ["mri", "amy", "mri+amy"])]:
